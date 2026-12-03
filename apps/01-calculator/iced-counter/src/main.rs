@@ -1,5 +1,5 @@
 use iced::widget::{button, column, container, row, text};
-use iced::{Element, Fill, Theme};
+use iced::{Background, Border, Element, Fill, Theme, Color, Shadow, Vector};
 
 const APP_NAME: &str = "Rust Iced Counter";
 
@@ -56,13 +56,67 @@ fn view(
 ) -> Element<'_, Message> {
     let controls = row![
         button(" - ")
-            .on_press(Message::Decrement),
+            .on_press(Message::Decrement)
+            .padding([13, 24])
+            .style(|_: &Theme, _| button::Style {
+                background: Some(Background::Color(
+                    Color::from_rgb8(24, 24, 27)
+                )),
+                text_color: Color::from_rgb8(255, 255, 255),
+                border: Border {
+                    radius: 40.0.into(),
+                    width: 2.0,
+                    color: Color::from_rgb8(148, 163, 184),
+                },
+                shadow: Shadow {
+                    color: Color::from_rgba(0.0, 0.0, 0.0, 0.25),
+                    offset: iced::Vector::new(0.0, 3.0),
+                    blur_radius: 18.0,
+                },
+                ..Default::default()
+            }),
 
         button("Reset")
-            .on_press(Message::Reset),
+            .on_press(Message::Reset)
+            .padding([13, 24])
+            .style(|_: &Theme, _| button::Style {
+                background: Some(Background::Color(
+                    Color::from_rgb8(24, 24, 27)
+                )),
+                text_color: Color::from_rgb8(255, 255, 255),
+                border: Border {
+                    radius: 40.0.into(),
+                    width: 2.0,
+                    color: Color::from_rgb8(148, 163, 184),
+                },
+                shadow: Shadow {
+                    color: Color::from_rgba(0.0, 0.0, 0.0, 0.25),
+                    offset: Vector::new(0.0, 3.0),
+                    blur_radius: 18.0,
+                },
+                ..Default::default()
+            }),
 
         button(" + ")
-            .on_press(Message::Increment),
+            .on_press(Message::Increment)
+            .padding([13, 24])
+            .style(|_: &Theme, _| button::Style {
+                background: Some(Background::Color(
+                    Color::from_rgb8(24, 24, 27)
+                )),
+                text_color: Color::from_rgb8(255, 255, 255),
+                border: Border {
+                    radius: 40.0.into(),
+                    width: 2.0,
+                    color: Color::from_rgb8(148, 163, 184),
+                },
+                shadow: Shadow {
+                    color: Color::from_rgba(0.0, 0.0, 0.0, 0.25),
+                    offset: Vector::new(0.0, 3.0),
+                    blur_radius: 18.0,
+                },
+                ..Default::default()
+            }),
     ]
     .spacing(15);
 
